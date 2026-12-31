@@ -13,7 +13,10 @@ try{
  const cipher=bytes(document.getElementById('cipher').textContent.trim());
  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes('Q4oqbGzlYPqSbOYO')},key,cipher);
  const html=new TextDecoder('utf-8',{fatal:true}).decode(plain);
- document.open();document.write(html);document.close();
+ // Finish the original document's parser before replacing it.
+ if(document.readyState!=='complete')await new Promise(resolve=>window.addEventListener('load',resolve,{once:true}));
+ await new Promise(resolve=>setTimeout(resolve,0));
+ document.open('text/html','replace');document.write(html);document.close();
 }catch(e){status.textContent='Не удалось открыть подарок. Открой исходную ссылку в Safari или другом браузере.';}
 })();
 </script></body></html>
